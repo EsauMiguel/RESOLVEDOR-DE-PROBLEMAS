@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>RESOLVER RAPIDO</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResolvePro - Solucionador Inteligente</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Animado -->
+    <div class="bg-animation">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+    </div>
+
+    <!-- Container Principal -->
+    <div class="container">
+        <!-- Header -->
+        <header class="glass-header">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span class="logo-text">Resolve<span class="highlight">Pro</span></span>
+            </div>
+            <nav class="nav-tabs">
+                <button class="tab-btn active" data-tab="math">
+                    <i class="fas fa-calculator"></i>
+                    <span>Matemática</span>
+                </button>
+                <button class="tab-btn" data-tab="logic">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <span>Lógica</span>
+                </button>
+                <button class="tab-btn" data-tab="converter">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Conversor</span>
+                </button>
+            </nav>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- Conteúdo -->
+        <main class="content-area">
+            <!-- Aba Matemática -->
+            <section class="tab-content active" id="math">
+                <div class="hero-section">
+                    <h1 class="kinetic-title">Resolva Qualquer Problema</h1>
+                    <p class="subtitle">Calculadora científica com passo a passo detalhado</p>
+                </div>
+
+                <div class="solver-card glass-card">
+                    <div class="input-group">
+                        <label class="floating-label">Digite sua expressão</label>
+                        <input type="text" id="mathInput" class="glass-input" placeholder="Ex: 2x² + 5x - 3 = 0">
+                        <div class="input-actions">
+                            <button class="icon-btn" onclick="insertSymbol('√')" title="Raiz"><i class="fas fa-square-root-alt"></i></button>
+                            <button class="icon-btn" onclick="insertSymbol('^')" title="Potência"><i class="fas fa-superscript"></i></button>
+                            <button class="icon-btn" onclick="insertSymbol('π')" title="Pi"><i class="fas fa-pi"></i></button>
+                            <button class="icon-btn" onclick="insertSymbol('(')" title="Parêntese"><i class="fas fa-parentheses"></i></button>
+                        </div>
+                    </div>
+                    
+                    <button class="solve-btn" id="solveMath">
+                        <span class="btn-text">Resolver Agora</span>
+                        <span class="btn-icon"><i class="fas fa-magic"></i></span>
+                        <div class="btn-glow"></div>
+                    </button>
+
+                    <div class="result-container" id="mathResult">
+                        <div class="result-header">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Resultado</span>
+                        </div>
+                        <div class="result-content">
+                            <div class="final-answer" id="mathAnswer"></div>
+                            <div class="step-by-step" id="mathSteps"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cards de Funções Rápidas -->
+                <div class="quick-functions">
+                    <div class="function-card glass-card-sm" onclick="quickSolve('bhaskara')">
+                        <i class="fas fa-function"></i>
+                        <span>Bhaskara</span>
+                    </div>
+                    <div class="function-card glass-card-sm" onclick="quickSolve('percentage')">
+                        <i class="fas fa-percent"></i>
+                        <span>Porcentagem</span>
+                    </div>
+                    <div class="function-card glass-card-sm" onclick="quickSolve('fraction')">
+                        <i class="fas fa-divide"></i>
+                        <span>Frações</span>
+                    </div>
+                    <div class="function-card glass-card-sm" onclick="quickSolve('statistics')">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Estatística</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Aba Lógica -->
+            <section class="tab-content" id="logic">
+                <div class="hero-section">
+                    <h1 class="kinetic-title">Desafios Lógicos</h1>
+                    <p class="subtitle">Teste seu raciocínio com problemas interativos</p>
+                </div>
+
+                <div class="logic-grid">
+                    <div class="logic-card glass-card" onclick="startLogicGame('sequence')">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-trend-up"></i>
+                        </div>
+                        <h3>Sequências Numéricas</h3>
+                        <p>Complete padrões lógicos</p>
+                        <div class="card-hover-effect"></div>
+                    </div>
+
+                    <div class="logic-card glass-card" onclick="startLogicGame('equation')">
+                        <div class="card-icon">
+                            <i class="fas fa-equals"></i>
+                        </div>
+                        <h3>Equações Lógicas</h3>
+                        <p>Resolva charadas matemáticas</p>
+                        <div class="card-hover-effect"></div>
+                    </div>
+
+                    <div class="logic-card glass-card" onclick="startLogicGame('probability')">
+                        <div class="card-icon">
+                            <i class="fas fa-dice"></i>
+                        </div>
+                        <h3>Probabilidade</h3>
+                        <p>Calcule chances e eventos</p>
+                        <div class="card-hover-effect"></div>
+                    </div>
+                </div>
+
+                <div class="game-area" id="gameArea" style="display: none;">
+                    <div class="game-container glass-card">
+                        <div class="game-header">
+                            <h3 id="gameTitle"></h3>
+                            <div class="score">Pontos: <span id="score">0</span></div>
+                        </div>
+                        <div class="game-content" id="gameContent"></div>
+                        <div class="game-controls">
+                            <button class="secondary-btn" onclick="closeGame()">Voltar</button>
+                            <button class="primary-btn" onclick="nextChallenge()">Próximo</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Aba Conversor -->
+            <section class="tab-content" id="converter">
+                <div class="hero-section">
+                    <h1 class="kinetic-title">Conversor Universal</h1>
+                    <p class="subtitle">Converta qualquer unidade instantaneamente</p>
+                </div>
+
+                <div class="converter-container glass-card">
+                    <div class="converter-tabs">
+                        <button class="conv-tab active" data-conv="length">Comprimento</button>
+                        <button class="conv-tab" data-conv="weight">Peso</button>
+                        <button class="conv-tab" data-conv="temperature">Temperatura</button>
+                        <button class="conv-tab" data-conv="currency">Moeda</button>
+                    </div>
+
+                    <div class="converter-body">
+                        <div class="conv-input-group">
+                            <input type="number" id="convInput" class="glass-input" placeholder="0">
+                            <select id="fromUnit" class="glass-select"></select>
+                        </div>
+                        
+                        <button class="swap-btn" onclick="swapUnits()">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+
+                        <div class="conv-input-group">
+                            <input type="number" id="convOutput" class="glass-input" readonly placeholder="0">
+                            <select id="toUnit" class="glass-select"></select>
+                        </div>
+                    </div>
+
+                    <div class="conversion-info" id="convInfo"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="glass-footer">
+            <p>© 2024 ResolvePro. Interface com Glassmorphism & Microinterações.</p>
+        </footer>
+    </div>
+
+    <!-- Notificação Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
